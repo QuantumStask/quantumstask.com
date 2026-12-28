@@ -29,5 +29,5 @@ if [[ -n ${NO_PUSH:-} ]]; then
   echo "built $image; nothing was pushed"
 else
   docker push "$image"
-  echo "pushed $image; deploy it on the VPS with: /srv/quantumstask-web/infra/deploy.sh $tag"
+  echo "pushed $image; deploy it on the VPS with: /home/deploy/quantumstask-web/infra/deploy.sh $tag"
 fi

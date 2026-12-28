@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs one version on the VPS. An earlier version rolls back:
-#   /srv/quantumstask-web/infra/deploy.sh v1.2.0
+#   /home/deploy/quantumstask-web/infra/deploy.sh v1.2.0
 # When a version does not become healthy, the one that ran before comes back.
 set -euo pipefail
 
