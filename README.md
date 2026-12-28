@@ -23,6 +23,7 @@ The site opens at http://localhost:3000.
 | `pnpm brand:assets` | Regenerates the favicons, app icon and share image from the logo |
 
 Any static web server can host `out/`. Configure it to answer unknown addresses with `404.html`.
+Production runs on a VPS: see [docs/deploy.md](docs/deploy.md).
 
 ## Where things are
 
@@ -32,6 +33,7 @@ Any static web server can host `out/`. Configure it to answer unknown addresses 
 | `src/data/products.ts` | The products and the three architecture layers |
 | `src/app/globals.css` | Design tokens: colors, type scale, spacing, animations |
 | `src/lib/logo-geometry.ts` | The logo, shared by the site and the generated images |
+| `infra/` | The container image and the scripts that release and deploy it |
 | `src/components/` | `brand`, `ui`, `layout`, `architecture` (the layer diagram), `home` (page sections) |
 
 ## Fill in the missing details
