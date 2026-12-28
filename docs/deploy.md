@@ -19,9 +19,10 @@ has too little free memory to build.
    - `quantumstask.com`: A record to the VPS, proxied.
    - `www`: CNAME to `quantumstask.com`, proxied.
    - SSL/TLS mode: **Full (strict)**, once Caddy has the certificates.
-3. **VPS.** Create `/srv/quantumstask-web`, owned by the user that QServer connects with. That user must be
-   signed in to `ghcr.io` with a token that can read the package, unless the package is public.
-4. **QServer.** Create a project on `dev-vps` with the folder `/srv/quantumstask-web`, then its profile:
+3. **VPS.** Create `/home/deploy/quantumstask-web`. QServer connects as `deploy`, which may not create folders
+   in `/srv`. That user must be signed in to `ghcr.io` with a token that can read the package, unless the
+   package is public.
+4. **QServer.** Create a project on `dev-vps` with the folder `/home/deploy/quantumstask-web`, then its profile:
 
    | Field | Value |
    |---|---|
@@ -42,16 +43,17 @@ has too little free memory to build.
    infra/release-image.sh vX.Y.Z
    ```
 
-3. Put `infra/` and `package.json` of that tag into `/srv/quantumstask-web`, with **Files** in QServer or:
+3. Put `infra/` and `package.json` of that tag into the folder of the project. In QServer, open the folder in
+   **Files**, press **Terminal here** and run:
 
    ```bash
-   git archive vX.Y.Z infra package.json | ssh dev-vps 'tar -x -C /srv/quantumstask-web'
+   curl -fsSL https://codeload.github.com/QuantumStask/quantumstask.com/tar.gz/refs/tags/vX.Y.Z | tar xz --strip-components=1 --wildcards '*/infra' '*/package.json'
    ```
 
 4. In QServer, open **Deployments**, choose the project and press **Deploy**.
 
 `deploy.sh` downloads the image, starts it and waits until it is healthy. If it does not become healthy,
-the script prints its log, starts the previous version again and fails. `/srv/quantumstask-web/RELEASES`
+the script prints its log, starts the previous version again and fails. `/home/deploy/quantumstask-web/RELEASES`
 lists the versions that were deployed.
 
 ## Go back to an earlier version
@@ -59,5 +61,5 @@ lists the versions that were deployed.
 Repeat steps 3 and 4 with the older tag, or run on the VPS:
 
 ```bash
-/srv/quantumstask-web/infra/deploy.sh vX.Y.Z
+/home/deploy/quantumstask-web/infra/deploy.sh vX.Y.Z
 ```
