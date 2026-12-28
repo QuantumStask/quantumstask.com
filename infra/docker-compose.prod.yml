@@ -1,0 +1,27 @@
+# Production on the VPS. infra/deploy.sh runs it.
+name: quantumstask-web
+
+services:
+  web:
+    image: ghcr.io/quantumstask/quantumstask.com:${IMAGE_TAG:?}
+    restart: unless-stopped
+    # No published port: the Caddy that holds ports 80 and 443 reaches it on the network edge.
+    networks:
+      edge:
+        aliases: [quantumstask-web]
+    read_only: true
+    cap_drop: [ALL]
+    # The caddy binary carries this capability and does not start when it is dropped.
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+networks:
+  # Created by the stack of that Caddy. See docs/deploy.md.
+  edge:
+    external: true

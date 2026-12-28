@@ -1,0 +1,12 @@
+# Only what infra/Dockerfile copies, so secrets and notes cannot get into the image.
+*
+!package.json
+!pnpm-lock.yaml
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!public
+!src
+!infra/Caddyfile
+**/.env*
+**/.DS_Store
